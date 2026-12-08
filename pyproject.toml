@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-sync"
+version = "1.0.0.dev0"
+description = "Minimal file-based protocol for AI agents sharing a machine: messages with acks, leased locks, job runner, install gate"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Håkon Tjeldnes"}]
+requires-python = ">=3.8"
+dependencies = []            # Python standard library only
+keywords = ["ai-agents", "multi-agent", "coordination", "protocol", "job-runner", "locks", "claude-code", "codex"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Operating System :: POSIX :: Linux",
+  "Topic :: Software Development",
+]
+
+[project.urls]
+Homepage = "https://github.com/Roleren/agent-sync"
+
+[project.scripts]
+agent-sync = "agent_sync.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

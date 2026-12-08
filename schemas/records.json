@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "agent":   {"required": {"agent": "str", "tool": "str", "host": "str", "registered": "time", "heartbeat": "time", "state": "str"}},
+  "message": {"required": {"id": "msgid", "time": "time", "from": "str", "to": "str", "kind": "kind", "subject": "str", "body": "str", "needs_ack": "bool", "reply_to": "str|null", "refs": "list"}},
+  "lock":    {"required": {"resource": "str", "agent": "str", "acquired": "time", "heartbeat": "time", "ttl_s": "num", "host": "str"}},
+  "job":     {"required": {"id": "str", "owner": "str", "argv": "list", "cwd": "str", "env": "dict", "after": "list", "retries": "num", "attempts": "num", "status": "jobstatus", "authorized_by": "str", "created": "time", "log": "str", "history": "list"}},
+  "event":   {"required": {"time": "time", "event": "str"}},
+  "enums":   {"kind": ["info", "request", "handoff", "alert", "ack", "external"],
+              "jobstatus": ["queued", "held", "running", "done", "failed", "cancelled", "blocked"]}
+}
